@@ -1,0 +1,58 @@
+<%- include("partials/header", { title: "Furniture" }) %>
+
+<section class="page-intro">
+  <p class="eyebrow">OUR COLLECTION</p>
+  <h1>Find your next<br><em>favourite piece.</em></h1>
+  <p>Explore our furniture catalogue or get in touch for a custom requirement.</p>
+</section>
+
+<section class="section catalog-section">
+  <form class="filters" method="GET" action="/products">
+    <input
+      name="q"
+      value="<%= q %>"
+      placeholder="Search furniture..."
+    >
+
+    <select name="category">
+      <option value="">All categories</option>
+      <% categories.forEach((item) => { %>
+        <option
+          value="<%= item %>"
+          <%= category === item ? "selected" : "" %>
+        ><%= item %></option>
+      <% }) %>
+    </select>
+
+    <button class="btn btn-dark">Search</button>
+  </form>
+
+  <div class="product-grid">
+    <% products.forEach((product, index) => { %>
+      <a class="product-card" href="/products/<%= product._id %>">
+        <div class="product-image">
+          <img
+            src="<%= product.image %>"
+            alt="<%= product.name %>"
+            onerror="this.src='https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80'"
+          >
+          <span class="product-index">0<%= index + 1 %></span>
+        </div>
+
+        <div class="product-meta">
+          <div>
+            <h3><%= product.name %></h3>
+            <p><%= product.category %></p>
+          </div>
+          <strong>₹<%= product.price.toLocaleString("en-IN") %></strong>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+
+  <% if (!products.length) { %>
+    <p class="empty">No furniture found. Try another search.</p>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>
